@@ -22,6 +22,8 @@ AI 助手的长期记忆通常死在三个地方：
 
 ## 架构
 
+![记忆神器分仓记忆架构](docs/assets/memory-architecture.png)
+
 ```mermaid
 flowchart TD
     A[MEMORY.md<br/>核心事实 + 常驻规矩 + 场景索引] -->|按场景路由| B[scenes/产品.md]

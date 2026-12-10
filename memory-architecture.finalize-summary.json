@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/hatch/workspace/tools/memory-system-public/memory-architecture.candidate.json",
+    "sha256": "1b8041302871e11a76cb15a504a011fd172d726b87fcec3b3a72ace2949b847e",
+    "bytes": 2484
+  },
+  "artifact": {
+    "path": "/home/hatch/workspace/tools/memory-system-public/memory-architecture.html",
+    "sha256": "f12fdb4de52233362355a086d11233251262568b6871a00d80bb4c1401207a17",
+    "bytes": 945074
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/hatch/workspace/tools/memory-system-public/memory-architecture.finalize.json",
+    "summaryReceipt": "/home/hatch/workspace/tools/memory-system-public/memory-architecture.finalize-summary.json",
+    "browserCheckReceipt": "/home/hatch/workspace/tools/memory-system-public/memory-architecture.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-10T07:01:55.124Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 18729,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 1,
+      "routesOverSuggestedBends": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "agent-ledger",
+            "from": "agent",
+            "to": "ledger",
+            "label": "方法记账",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "right": {
+            "id": "scan-scenes",
+            "from": "scan",
+            "to": "scenes",
+            "label": "侦测冲突过期",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "point": [
+            585,
+            226
+          ]
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "agent-ledger",
+            "from": "agent",
+            "to": "ledger",
+            "label": "方法记账",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "bends": 4,
+          "stretch": 1.15
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "agent has 4 relationships facing its right side, which fits 3 ports: make that side at least 74px, or move some of those neighbours so they face another side of agent.",
+      "agent → ledger crosses scan → scenes: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "agent → ledger needs 4 bends: move node agent or ledger so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}
