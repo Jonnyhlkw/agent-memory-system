@@ -1,7 +1,5 @@
 # 记忆神器（Scene-Routed Memory）
 
-> 原作者：[@Jonnyhlkw](https://x.com/Jonnyhlkw)（X）
-
 > A file-based, scene-routed long-term memory methodology for AI assistants: a lean core file that only holds bottom lines and an index, scene files read on demand, a method ledger that promotes proven methods into skills, and two delivery gates that keep every output honest.
 
 记忆神器：一套给 AI 助手用的长期记忆方法论——纯文件、按场景分仓、按需读取，记忆能自查内容冲突（健康分裁决），不只是查存储坏没坏。它不依赖向量数据库，不把全部记忆塞进上下文，而是把记忆当成一套有纪律的档案系统来经营——核心文件只放底线和索引，细节落到场景文件，方法攒够证据才升级成技能，每次交付先过两道关。
@@ -93,3 +91,9 @@ python3 <仓库路径>/skills/memory-curator/scripts/mem_tool.py --today 2026-01
 ## 许可
 
 MIT。方法论与模板可自由使用、改编；示例中的人物与数据均为虚构。
+
+---
+
+## 作者
+
+**[@Jonnyhlkw](https://x.com/Jonnyhlkw)（X）**
