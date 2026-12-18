@@ -44,7 +44,22 @@ flowchart TD
 
 读取纪律：**每次开始新任务，先看 MEMORY.md 的场景索引，按当前任务读对应的场景文件再动手；与任务无关的场景不读。**
 
-## 快速上手
+## 快速上手（一键配置）
+
+```bash
+git clone https://github.com/Jonnyhlkw/agent-memory-system
+cd agent-memory-system
+python3 memory.py init ~/memory          # 一键生成 MEMORY.md + scenes/ + 方法账本 + 纪律片段，不覆盖已有文件
+python3 memory.py route ~/memory "帮我看这个月预算"   # 任务该读哪个场景
+python3 memory.py add ~/memory --scene 财务 --text "云订阅续费到 2027 年 1 月"
+python3 memory.py add ~/memory --scene 产品 --kind 纠正 --rule --text "发版前先跑全量测试"  # 纠正即立规
+python3 memory.py search ~/memory 续费
+python3 memory.py check ~/memory         # 密钥误入/陈旧待办扫描，只报位置不报原文
+```
+
+纯 Python 标准库零依赖，全部命令支持 `--json`（失败也回可解析 JSON）。把生成的 `~/memory/AGENTS-memory.md` 粘进助手的约定文件即完成接入。测试：`python3 -m unittest discover -s tests`。
+
+手动配置（等价）：
 
 1. 复制 `templates/` 到你的记忆目录：
    - `templates/MEMORY.md` → 记忆根目录的 `MEMORY.md`
@@ -73,6 +88,9 @@ flowchart TD
 - `docs/02-写入纪律.md` — 记什么、不记什么、纠正即铁律、失效处理
 - `docs/03-方法账本与技能升级.md` — 5+2 规矩、计数格式、升级与回滚
 - `docs/04-交付双门.md` — 有用性关与数字裁决关的执行清单
+- `docs/05-密钥扫描与压缩轮换.md` — mem_guard 密钥/陈旧待办扫描、压缩 5 预警 8 轮换
+- `memory.py` — 可运行入口：init 一键配置 / route 场景路由 / add 记事与纠正立规 / search / check / stats
+- `tests/` — memory.py 单元测试（临时目录真跑）
 - `templates/` — 可直接复制使用的空模板（带注释）
 - `examples/` — 虚构用户「小林」的完整示例（人物与数据全部虚构）
 - `skills/memory-curator/` — 配套的记忆整理技能：冲突扫描、演化侦测、健康分报告（纯 Python 标准库，离线运行）
